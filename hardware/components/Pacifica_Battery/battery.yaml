@@ -37,11 +37,11 @@ connectors:
       - NEG_CONTACTOR_LS    # Pin 4: Negative Contactor Low-Side Trigger
       - PRECHARGE_12V       # Pin 5: Switched +12V Coil Supply (Rear PDM Ch 6)
       - PRECHARGE_LS        # Pin 6: Precharge Relay Low-Side Trigger
-      - THERM_1_SIG         # Pin 7: LEM DHAB S/118 High Range Signal
-      - THERM_1_GND         # Pin 8: LEM DHAB S/118 Low Range Signal
-      - THERM_2_SIG         # Pin 9: LEM DHAB S/118 High Range Signal
-      - THERM_2_GND         # Pin 10: LEM DHAB S/118 Low Range Signal
-      - BMS_WAKE            # Pin 11: HVIL Loop
+      - THERM_1_SIG         # Pin 7: Thermistor 1
+      - THERM_1_GND         # Pin 8: Thermistor 1
+      - THERM_2_SIG         # Pin 9: Thermistor 2
+      - THERM_2_GND         # Pin 10: Thermistor 2
+      - BMS_WAKE            # Pin 11: BMS-VCU Wake
 
   # ----------------------------------------------------------------------------
   # INTERFACE LEAD CRIMPS
@@ -114,7 +114,13 @@ connectors:
     pins: [1, 2, 3, 4]
     pinlabels: [HVIL_A_IN, HVIL_A_OUT, HVIL_B_IN, HVIL_B_OUT]
 
-  INT_PACIFICA_THERMISTORS:
+  INT_PACIFICA_THERMISTORS_1:
+    type: Battery Pack Thermistor Sensors
+    pincount: 4
+    pins: [1, 2, 3, 4]
+    pinlabels: [THERM_1_SIG, THERM_1_GND, THERM_2_SIG, THERM_2_GND]
+
+  INT_PACIFICA_THERMISTORS_2:
     type: Battery Pack Thermistor Sensors
     pincount: 4
     pins: [1, 2, 3, 4]
@@ -172,7 +178,7 @@ cables:
   C_INT_BMS_HARNESS:
     wirecount: 7
     gauge: 20 AWG
-    colors: [RD, BK, YEGN, YE, WHBN, WH, BU]
+    colors: [RD, BK, YEGN, YE, WHBN, WH, GN]
 
   C_INT_CONTACTOR_LEAD:
     category: Internal Contactor Leads
@@ -210,17 +216,23 @@ cables:
     gauge: 20 AWG
     colors: [GN, GNYE]
 
+  C_INT_THERMISTOR_HARNESS_1:
+    category: Internal Thermistor Sensor
+    wirecount: 4
+    gauge: 20 AWG
+    colors: [WHRD, BUBK, GNBK, PK]
+
   C_INT_THERMISTOR_LEAD:
     category: Internal Thermistor Sensor
     wirecount: 4
     gauge: 20 AWG
-    colors: [RD, RD, BU, BU]
+    colors: [WHRD, RD, WHBU, BU]
 
-  C_INT_THERMISTOR_HARNESS:
+  C_INT_THERMISTOR_HARNESS_2:
     category: Internal Thermistor Sensor
     wirecount: 4
     gauge: 20 AWG
-    colors: [WHRD, RD, WHBU, BU]
+    colors: [RD, RD, BU, BU]
 
   C_INT_ISOSPI_HARNESS:
     category: Internal Isolated SPI Bus
@@ -292,7 +304,7 @@ connections:
     - S_HVIL: [HVIL_JUMPER]
 
   - - BATTERY_INTERFACE_GREY_C: [NEG_CONTACTOR_LS, POS_CONTACTOR_12V, NEG_CONTACTOR_12V, PRECHARGE_12V, PRECHARGE_LS, POS_CONTACTOR_LS]
-    - C_INT_CONTACTOR_HARNESS: [1, 2, 3, 4, 5, 6]
+    - C_INT_CONTACTOR_HARNESS: [4, 1, 3, 5, 6, 2]
     - S_CONTACTORS: [NEG_CONTACTOR_LS, POS_CONTACTOR_12V, NEG_CONTACTOR_12V, PRECHARGE_12V, PRECHARGE_LS, POS_CONTACTOR_LS]
 
   - - S_CONTACTORS: [NEG_CONTACTOR_LS, POS_CONTACTOR_12V, NEG_CONTACTOR_12V, PRECHARGE_12V, PRECHARGE_LS, POS_CONTACTOR_LS]
@@ -300,12 +312,16 @@ connections:
     - INT_PACIFICA_CONTACTORS: [NEG_CONTACTOR_LS, POS_CONTACTOR_12V, NEG_CONTACTOR_12V, PRECHARGE_12V, PRECHARGE_LS, POS_CONTACTOR_LS]
 
   - - BATTERY_INTERFACE_GREY_C: [THERM_1_SIG, THERM_1_GND, THERM_2_SIG, THERM_2_GND]
-    - C_INT_THERMISTOR_HARNESS: [1, 2, 3, 4]
+    - C_INT_THERMISTOR_HARNESS_1: [1, 2, 3, 4]
     - S_THERMISTORS: [THERM_1_SIG, THERM_1_GND, THERM_2_SIG, THERM_2_GND]
 
   - - S_THERMISTORS: [THERM_1_SIG, THERM_1_GND, THERM_2_SIG, THERM_2_GND]
     - C_INT_THERMISTOR_LEAD: [1, 2, 3, 4]
-    - INT_PACIFICA_THERMISTORS: [THERM_1_SIG, THERM_1_GND, THERM_2_SIG, THERM_2_GND]
+    - INT_PACIFICA_THERMISTORS_1: [THERM_1_SIG, THERM_1_GND, THERM_2_SIG, THERM_2_GND]
+
+  - - INT_PACIFICA_THERMISTORS_1: [THERM_1_SIG, THERM_1_GND, THERM_2_SIG, THERM_2_GND]
+    - C_INT_THERMISTOR_HARNESS_2: [1, 2, 3, 4]
+    - INT_PACIFICA_THERMISTORS_2: [THERM_1_SIG, THERM_1_GND, THERM_2_SIG, THERM_2_GND]
 
   - - BATTERY_INTERFACE_GREY_C: [BMS_WAKE]
     - C_INT_BMS_HARNESS: [7]
