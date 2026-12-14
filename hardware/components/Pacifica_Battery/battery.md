@@ -1,89 +1,96 @@
-# ==============================================================================
-# EVTEC INTEGRA RESTOMOD - PACIFICA BATTERY BOX BULKHEAD SUB-HARNESS
-# Vehicle: 1996 JDM Honda Integra DB6 Sedan
-# Battery Enclosure Interface: Dual Molex MX150 Sealed Combined Interfaces
-# ==============================================================================
-
 connectors:
-  # ----------------------------------------------------------------------------
-  # COMBINED BATTERY INTERFACES (CASE WALL AND MATING PLUG)
-  # ----------------------------------------------------------------------------
+  ### ----------------------------------------------------------------------------
+  ### ENCLOSURE BULKHEAD INTERFACES (REARRANGED MX150 PINOUTS)
+  ### ----------------------------------------------------------------------------
   BATTERY_INTERFACE_BLACK_A:
-    type: Molex MX150 12-Pin Sealed Battery Interface (Key A Black)
+    type: Molex MX150 12-Pin Sealed Battery Box Interface (Key A Black)
     pincount: 12
     pins: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
     pinlabels:
       - BMS_PERM_12V      # Pin 1: BMS Mini Master Perm +12V Feed
       - BMS_GND           # Pin 2: BMS Mini Master Logic Ground
-      - LEM_H             # Pin 3: LEM High
-      - LEM_L             # Pin 4: LEM Low
-      - LEM_GND           # Pin 5: LEM Ground
-      - HVIL_Out          # Pin 6: HVIL Loop Out to Vehicle
-      - CAN3_H            # Pin 7: Vehicle CAN3 High (VCU / CD-5 Dash)
-      - CAN3_L            # Pin 8: Vehicle CAN3 Low (VCU / CD-5 Dash)
-      - J1772_PROX        # Pin 9: J1772 Proximity Detection (PP)
-      - J1772_PILOT       # Pin 10: J1772 Control Pilot Signal (CP)
-      - LEM_5V            # Pin 11: LEM Sensor +5V Supply (VCU A30)
-      - HVIL_In           # Pin 12: HVIL Loop In from Vehicle
+      - J1772_PROX        # Pin 3: J1772 Proximity Detection (PP)
+      - J1772_PILOT       # Pin 4: J1772 Control Pilot Signal (CP)
+      - THERM_1_SIG       # Pin 5: Coolant Thermistor 1 (+) (Moved from Grey Pin 7)
+      - THERM_1_GND       # Pin 6: Coolant Thermistor 1 (-) (Moved from Grey Pin 8)
+      - CAN3_H            # Pin 7: Vehicle CAN3 High
+      - CAN3_L            # Pin 8: Vehicle CAN3 Low 
+      - THERM_2_SIG       # Pin 9: Coolant Thermistor 2 (+) (Moved from Grey Pin 9)
+      - THERM_2_GND       # Pin 10: Coolant Thermistor 2 (-) (Moved from Grey Pin 10)
+      - BMS_WAKE          # Pin 11: BMS-VCU Wake (Moved from Grey Pin 11)
+      - SPARE             # Pin 12: Open
 
   BATTERY_INTERFACE_GREY_C:
-    type: Molex MX150 12-Pin Sealed Battery Interface (Key C Grey)
-    pincount: 11
-    pins: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
-    pinlabels: 
-      - POS_CONTACTOR_12V   # Pin 1: Switched +12V Coil Supply (Rear PDM Ch 6)
-      - POS_CONTACTOR_LS    # Pin 2: Positive Contactor Low-Side Trigger
-      - NEG_CONTACTOR_12V   # Pin 3: Switched +12V Coil Supply (Rear PDM Ch 6)
-      - NEG_CONTACTOR_LS    # Pin 4: Negative Contactor Low-Side Trigger
-      - PRECHARGE_12V       # Pin 5: Switched +12V Coil Supply (Rear PDM Ch 6)
-      - PRECHARGE_LS        # Pin 6: Precharge Relay Low-Side Trigger
-      - THERM_1_SIG         # Pin 7: Thermistor 1
-      - THERM_1_GND         # Pin 8: Thermistor 1
-      - THERM_2_SIG         # Pin 9: Thermistor 2
-      - THERM_2_GND         # Pin 10: Thermistor 2
-      - BMS_WAKE            # Pin 11: BMS-VCU Wake
+    type: Molex MX150 12-Pin Sealed Contactor Box Interface (Key C Grey)
+    pincount: 12
+    pins: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    pinlabels:
+      - POS_CONTACTOR_12V # Pin 1: Switched +12V Coil Supply (Rear Keybox PDM Ch 1) (Original)
+      - POS_CONTACTOR_LS  # Pin 2: Positive Contactor Low-Side Trigger (Original)
+      - NEG_CONTACTOR_12V # Pin 3: Switched +12V Coil Supply (Rear Keybox PDM Ch 2) (Original)
+      - NEG_CONTACTOR_LS  # Pin 4: Negative Contactor Low-Side Trigger (Original)
+      - PRECHARGE_LS      # Pin 5: Precharge Relay Low-Side Trigger (Original)
+      - PRECHARGE_12V     # Pin 6: Switched +12V Coil Supply (Rear Keybox PDM Ch 3) (Original)
+      - IVTS_PERM_12V     # Pin 7: IVT-S Shunt Constant +12V Feed
+      - IVTS_CAN3_H       # Pin 8: IVT-S Shunt CAN3 High
+      - IVTS_GND          # Pin 9: IVT-S Shunt Logic Ground
+      - IVTS_CAN3_L       # Pin 10: IVT-S Shunt CAN3 Low
+      - HVIL_Out          # Pin 11: HVIL Loop Out to Vehicle (Moved from Black Pin 6)
+      - HVIL_In           # Pin 12: HVIL Loop In from Vehicle (Moved from Black Pin 12)
 
-  # ----------------------------------------------------------------------------
-  # INTERFACE LEAD CRIMPS
-  # ----------------------------------------------------------------------------
-  S_CONTACTORS:
-    type: Splice        # Shows in the BOM as "Splice"
-    show_name: false    # Hides the "S_CONTACTORS" label for a cleaner look
-    pincount: 6
-    pins: [1, 2, 3, 4, 5, 6]
-    pinlabels: 
-      - NEG_CONTACTOR_LS    # Pin 4: Negative Contactor Low-Side Trigger
-      - POS_CONTACTOR_12V   # Pin 1: Switched +12V Coil Supply (Rear PDM Ch 6)
-      - NEG_CONTACTOR_12V   # Pin 3: Switched +12V Coil Supply (Rear PDM Ch 6)
-      - PRECHARGE_12V       # Pin 5: Switched +12V Coil Supply (Rear PDM Ch 6)
-      - PRECHARGE_LS        # Pin 6: Precharge Relay Low-Side Trigger
-      - POS_CONTACTOR_LS    # Pin 2: Positive Contactor Low-Side Trigger
+  ### ----------------------------------------------------------------------------
+  ### INTERFACE LEAD CRIMPS & EXTERNAL SPLICES
+  ### ----------------------------------------------------------------------------
 
-  S_THERMISTORS:
-    type: Splice        # Shows in the BOM as "Splice"
-    show_name: false    # Hides the "S_THERMISTORS" label for a cleaner look
+  S_PRECHARGE_RELAY:
+    type: Splice
+    show_name: false
+    pincount: 2
+    pins: [1, 2]
+    pinlabels:
+      - PRECHARGE_12V
+      - PRECHARGE_LS
+
+  S_THERMISTORS_1:
+    type: Splice
+    show_name: false
     pincount: 4
     pins: [1, 2, 3, 4]
     pinlabels: [THERM_1_SIG, THERM_1_GND, THERM_2_SIG, THERM_2_GND]
-  
-  S_LEM:
-    type: Splice        # Shows in the BOM as "Splice"
-    show_name: false    # Hides the "S_LEM" label for a cleaner look
+
+  S_THERMISTORS_2:
+    type: Splice
+    show_name: false
     pincount: 4
     pins: [1, 2, 3, 4]
-    pinlabels: [LEM_5V, LEM_H, LEM_GND, LEM_L]
-  
-  S_HVIL:
+    pinlabels: [THERM_1_SIG, THERM_1_GND, THERM_2_SIG, THERM_2_GND]
+
+  S_IVTS:
+    type: Splice
+    show_name: false
+    pincount: 4
+    pins: [1,2,3,4]
+    pinlabels: [12V, CAN3_H, GND, CAN3_L]
+
+  S_HVIL_1:
+    type: Splice
+    show_name: false
+    pincount: 2
+    pins: [1,2]
+    pinlabels: [HVIL_JUMPER_1, HVIL_JUMPER_2]
+
+  S_HVIL_2:
     style: simple
-    type: Splice        # Shows in the BOM as "Splice"
-    show_name: false    # Hides the "S_HVIL" label for a cleaner look
+    type: Splice
+    show_name: false
     pincount: 1
     pins: [1]
     pinlabels: [HVIL_JUMPER]
 
-  # ----------------------------------------------------------------------------
-  # INTERNAL BATTERY PACK COMPONENTS
-  # ----------------------------------------------------------------------------
+  ### ----------------------------------------------------------------------------
+  ### INTERNAL BATTERY BOX COMPONENTS
+  ### ----------------------------------------------------------------------------
+
   INT_BMS_MINI_MASTER:
     type: AEM BMS Mini Master Logic Header
     pincount: 9
@@ -96,17 +103,48 @@ connectors:
     pins: [B14, B15]
     pinlabels: [IPI, IMI]
 
-  INT_PACIFICA_CONTACTORS:
-    type: Kilovac EV200AAANA
-    pincount: 6
-    pins: [1, 2, 3, 4, 5, 6]
-    pinlabels: [NEG_CONTACTOR_LS, POS_CONTACTOR_12V, NEG_CONTACTOR_12V, PRECHARGE_12V, PRECHARGE_LS, POS_CONTACTOR_LS]
-
-  INT_LEM_CURRENT_SENSOR:
-    type: LEM DHAB S/118 Dual-Range Current Sensor
+  INT_PACIFICA_THERMISTORS:
+    type: Battery Pack Thermistor Sensors
     pincount: 4
     pins: [1, 2, 3, 4]
-    pinlabels: [5V, HIGH_OUT, GND, LOW_OUT]
+    pinlabels: [THERM_1_SIG, THERM_1_GND, THERM_2_SIG, THERM_2_GND]
+
+  ### ----------------------------------------------------------------------------
+  ### INTERNAL CONTACTOR BOX COMPONENTS
+  ### ----------------------------------------------------------------------------
+  INT_POS_CONTACTOR:
+    type: Kilovac EV200AAANA
+    pincount: 2
+    pins: [1, 2]
+    pinlabels: [POS_CONTACTOR_12V, POS_CONTACTOR_LS]
+
+  INT_NEG_CONTACTOR:
+    type: Kilovac EV200AAANA
+    pincount: 2
+    pins: [1, 2]
+    pinlabels: [NEG_CONTACTOR_12V, NEG_CONTACTOR_LS]
+  
+  INT_POS_CONTACTOR_LEAD:
+    pincount: 2
+    pins: [1, 2]
+    pinlabels: [POS_CONTACTOR_12V, POS_CONTACTOR_LS]
+
+  INT_NEG_CONTACTOR_LEAD:
+    pincount: 2
+    pins: [1, 2]
+    pinlabels: [NEG_CONTACTOR_12V, NEG_CONTACTOR_LS]
+
+  INT_PRECHARGE_RELAY:
+    type: Omron G5LE-1A4-DC12
+    pincount: 2
+    pins: [1, 2]
+    pinlabels: [PRECHARGE_12V, PRECHARGE_LS]
+
+  INT_IVTS_SHUNT:
+    type: Isabellenhuette IVT-S-1K-U3-I-CAN1-12/24 (Molex 560123-0400)
+    pincount: 4
+    pins: [1, 2, 3, 4]
+    pinlabels: [12V, CAN3_H, GND, CAN3_L]
 
   INT_MSD_HVIL:
     type: Manual Service Disconnect (MSD)
@@ -114,26 +152,20 @@ connectors:
     pins: [1, 2, 3, 4]
     pinlabels: [HVIL_A_IN, HVIL_A_OUT, HVIL_B_IN, HVIL_B_OUT]
 
-  INT_PACIFICA_THERMISTORS:
-    type: Battery Pack Thermistor Sensors
-    pincount: 4
-    pins: [1, 2, 3, 4]
-    pinlabels: [THERM_1_SIG, THERM_1_GND, THERM_2_SIG, THERM_2_GND]
-
-  # ----------------------------------------------------------------------------
-  # EXTERNAL VEHICLE DESTINATIONS
-  # ----------------------------------------------------------------------------
+  ### ----------------------------------------------------------------------------
+  ### EXTERNAL VEHICLE DESTINATIONS
+  ### ----------------------------------------------------------------------------
   FUSED_REAR_TRUNK:
-    type: Rear Trunk Fused Block
+    type: Rear Trunk Constant 12V Fused Block
     pincount: 1
     pins: [1]
-    pinlabels: [BMS_PERM_12V]
+    pinlabels: [BATT_PACK_12V]
 
   GROUND_REAR_BUS:
-    type: Rear Trunk Ground Bus
+    type: Rear Trunk Ground Bus (Block 3)
     pincount: 1
     pins: [1]
-    pinlabels: [BMS_GND]
+    pinlabels: [BATT_PACK_GND]
 
   REAR_KEYBOX_PDM:
     type: Rear Keybox PDM Contactor Control
@@ -149,9 +181,9 @@ connectors:
 
   EXT_VCU275_CONTROL:
     type: AEM VCU275 Contactor Control and Sensor Interface
-    pincount: 12
-    pins: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
-    pinlabels: [POS_CONTACTOR_LS, NEG_CONTACTOR_LS, PRECHARGE_LS, LEM_5V_A30, LEM_HIGH_A11, LEM_GND_A23, LEM_LOW_A14, THERM_1_SIG, THERM_1_GND, THERM_2_SIG, THERM_2_GND, BMS_WAKE]
+    pincount: 8
+    pins: [1, 2, 3, 4, 5, 6, 7, 8]
+    pinlabels: [POS_CONTACTOR_LS, NEG_CONTACTOR_LS, PRECHARGE_LS, THERM_1_SIG, THERM_1_GND, THERM_2_SIG, THERM_2_GND, BMS_WAKE]
 
   EXT_J1772_CHARGE_PORT:
     type: J1772 AC Inlet Port
@@ -165,20 +197,77 @@ connectors:
     pins: [1, 2]
     pinlabels: [HVIL_IN, HVIL_OUT]
 
-# ==============================================================================
-# CABLE DEFINITIONS
-# ==============================================================================
+### ==============================================================================
+### CABLE DEFINITIONS (ORIGINAL WIRE COLORS & GAUGES PRESERVED)
+### ==============================================================================
 cables:
   C_INT_BMS_HARNESS:
     wirecount: 7
     gauge: 20 AWG
-    colors: [RD, BK, YEGN, YE, WHBN, WH, BU]
+    colors: [RD, BK, WHBN, WHBK, GNWH, GNYE, RDWH]
 
-  C_INT_CONTACTOR_LEAD:
-    category: Internal Contactor Leads
-    wirecount: 6
+  C_INT_ISOSPI_HARNESS:
+    wirecount: 2
     gauge: 20 AWG
-    colors: [BK, RDWH, RDBK, RDBU, BKBU, BKWH]
+    colors: [WH, BN]
+
+  C_INT_THERMISTOR_HARNESS:
+    wirecount: 4
+    gauge: 20 AWG
+    colors: [GNWH, GNYE, WHBN, WH]
+
+  C_INT_THERMISTOR_JUMPER:
+    wirecount: 4
+    gauge: 20 AWG
+    colors: [BU, WHBU, RD, WHRD]
+
+  C_INT_THERMISTOR_LEAD:
+    wirecount: 4
+    gauge: 20 AWG
+    colors: [BU, BU, RD, RD]
+
+  C_INT_IVTS_HARNESS:
+    wirecount: 4
+    gauge: 20 AWG
+    colors: [WHRD, BUBK, GNBK, PK]
+
+  C_INT_IVTS_LEAD:
+    wirecount: 4
+    gauge: 20 AWG
+    colors: [RD, YE, BK, GN]
+
+  C_INT_HVIL_HARNESS:
+    wirecount: 2
+    gauge: 20 AWG
+    colors: [GN, YE]
+
+  C_INT_HVIL_JUMPER_1:
+    wirecount: 2
+    gauge: 20 AWG
+    colors: [GN, GNYE]
+
+  C_INT_HVIL_JUMPER_2:
+    wirecount: 2
+    gauge: 20 AWG
+    colors: [GN, GNYE]
+
+  C_INT_POS_CONTACTOR_LEAD:
+    category: Internal Contactor Leads
+    wirecount: 2
+    gauge: 20 AWG
+    colors: [RD, BK]
+
+  C_INT_NEG_CONTACTOR_LEAD:
+    category: Internal Contactor Leads
+    wirecount: 2
+    gauge: 20 AWG
+    colors: [RD, BK]
+
+  C_INT_PRECHARGE_RELAY_LEAD:
+    category: Internal Contactor Leads
+    wirecount: 2
+    gauge: 20 AWG
+    colors: [RD, BK]
 
   C_INT_CONTACTOR_HARNESS:
     category: Internal Contactor Control
@@ -186,167 +275,155 @@ cables:
     gauge: 20 AWG
     colors: [RD, BK, GNWH, BU, WHBU, RD]
 
-  C_INT_LEM_LEAD:
-    category: Internal LEM Sensor Leads
-    wirecount: 4
-    gauge: 20 AWG
-    colors: [RD, YEGN, BK, YEBN]
-
-  C_INT_LEM_HARNESS:
-    category: Internal Sensor Shielded
-    wirecount: 4
-    gauge: 20 AWG
-    colors: [RDWH, WHBN, GNWH, WHBK]
-
-  C_INT_HVIL_HARNESS:
-    category: Internal Safety Loop
-    wirecount: 2
-    gauge: 20 AWG
-    colors: [GNYE, GN]
-
-  C_INT_HVIL_JUMPER:
-    category: Internal Safety Loop Jumper
-    wirecount: 2
-    gauge: 20 AWG
-    colors: [GN, GNYE]
-
-  C_INT_THERMISTOR_LEAD:
-    category: Internal Thermistor Sensor
-    wirecount: 4
-    gauge: 20 AWG
-    colors: [RD, RD, BU, BU]
-
-  C_INT_THERMISTOR_HARNESS:
-    category: Internal Thermistor Sensor
-    wirecount: 4
-    gauge: 20 AWG
-    colors: [WHRD, RD, WHBU, BU]
-
-  C_INT_ISOSPI_HARNESS:
-    category: Internal Isolated SPI Bus
-    wirecount: 2
-    gauge: 20 AWG
-    colors: [WHBU, WH]
+  C_EXT_CONT_12V_CONTROL:
+    category: External Power & Keybox Control
+    wirecount: 5
+    gauge: 18 AWG
+    colors: [RD, BK, RD, BK, BU]
 
   C_EXT_VCU_HARNESS:
-    category: Vehicle Communication Trunk
-    wirecount: 12
+    category: External VCU275 Interface
+    wirecount: 8
     gauge: 20 AWG
-    colors: [RD, BK, WH, BU, YE, GN, OG, WH, BU, YE, GN, VT]
-
-  C_EXT_CONT_12V_CONTROL:
-    category: Vehicle HV Safety and Logic Trunk
-    wirecount: 5
-    gauge: 20 AWG
-    colors: [RD, BK, BU, YE, GN]
+    colors: [BK, BKBU, BKWH, GN, BK, BU, BK, WH]
 
   C_EXT_J1772_CHARGE_PORT:
-    category: Vehicle Charge Port Trunk
+    category: External J1772 Inlet
     wirecount: 2
     gauge: 20 AWG
-    colors: [RD, BK]
-  
+    colors: [WHBN, WH]
+
   C_EXT_HVIL_LOOP:
     category: Vehicle Safety Loop Trunk
     wirecount: 2
     gauge: 20 AWG
-    colors: [RD, BK]
+    colors: [WH, WH]
 
   C_EXT_CAN3:
     category: Vehicle CAN3 Telemetry Trunk
-    wirecount: 2
+    wirecount: 4
     gauge: 22 AWG
-    colors: [GN, YE]
+    colors: [GN, YE, GN, YE]
 
-# ==============================================================================
-# CONNECTIONS & SIGNAL ROUTING
-# ==============================================================================
+### ==============================================================================
+### CONNECTIONS & SIGNAL ROUTING
+### ==============================================================================
 connections:
-  # --- Internal Pack Connections to Combined Battery Interfaces ---
-  - - BATTERY_INTERFACE_BLACK_A: [BMS_PERM_12V, BMS_GND, CAN3_H, CAN3_L, J1772_PROX, J1772_PILOT]
-    - C_INT_BMS_HARNESS: [1, 2, 3, 4, 5, 6]
-    - INT_BMS_MINI_MASTER: [BATT_12V, GND, CAN_H, CAN_L, PROX, PILOT]
-
+  ### --- Internal Battery Box Connections (Black MX150 Key A) ---
+  - - BATTERY_INTERFACE_BLACK_A: [BMS_PERM_12V, BMS_GND, J1772_PROX, J1772_PILOT, CAN3_H, CAN3_L, BMS_WAKE]
+    - C_INT_BMS_HARNESS: [1, 2, 3, 4, 5, 6, 7]
+    - INT_BMS_MINI_MASTER: [BATT_12V, GND, PROX, PILOT, CAN_H, CAN_L, WAKE_OUT]
+  
   - - INT_BMS_MINI_MASTER: [IPO, IMO]
     - C_INT_ISOSPI_HARNESS: [1, 2]
     - INT_BMS_SATELLITEx6: [IPI, IMI]
-
-  - - BATTERY_INTERFACE_BLACK_A: [LEM_5V, LEM_H, LEM_GND, LEM_L]
-    - C_INT_LEM_HARNESS: [1, 2, 3, 4]
-    - S_LEM: [LEM_5V, LEM_H, LEM_GND, LEM_L]
-
-  - - S_LEM: [LEM_5V, LEM_H, LEM_GND, LEM_L]
-    - C_INT_LEM_LEAD: [1, 2, 3, 4]
-    - INT_LEM_CURRENT_SENSOR: [5V, HIGH_OUT, GND, LOW_OUT]
-
-  - - BATTERY_INTERFACE_BLACK_A: [HVIL_Out, HVIL_In]
-    - C_INT_HVIL_HARNESS: [1, 2]
-    - INT_MSD_HVIL: [HVIL_A_IN, HVIL_B_OUT]
-
-  - - INT_MSD_HVIL: [HVIL_A_OUT]  # Pin 2
-    - C_INT_HVIL_JUMPER: [1]
-    - S_HVIL: [HVIL_JUMPER]
-
-  - - INT_MSD_HVIL: [HVIL_B_IN]  # Pin 3
-    - C_INT_HVIL_JUMPER: [2]
-    - S_HVIL: [HVIL_JUMPER]
-
-  - - BATTERY_INTERFACE_GREY_C: [NEG_CONTACTOR_LS, POS_CONTACTOR_12V, NEG_CONTACTOR_12V, PRECHARGE_12V, PRECHARGE_LS, POS_CONTACTOR_LS]
-    - C_INT_CONTACTOR_HARNESS: [4, 1, 3, 5, 6, 2]
-    - S_CONTACTORS: [NEG_CONTACTOR_LS, POS_CONTACTOR_12V, NEG_CONTACTOR_12V, PRECHARGE_12V, PRECHARGE_LS, POS_CONTACTOR_LS]
-
-  - - S_CONTACTORS: [NEG_CONTACTOR_LS, POS_CONTACTOR_12V, NEG_CONTACTOR_12V, PRECHARGE_12V, PRECHARGE_LS, POS_CONTACTOR_LS]
-    - C_INT_CONTACTOR_LEAD: [1, 2, 3, 4, 5, 6]
-    - INT_PACIFICA_CONTACTORS: [NEG_CONTACTOR_LS, POS_CONTACTOR_12V, NEG_CONTACTOR_12V, PRECHARGE_12V, PRECHARGE_LS, POS_CONTACTOR_LS]
-
-  - - BATTERY_INTERFACE_GREY_C: [THERM_1_SIG, THERM_1_GND, THERM_2_SIG, THERM_2_GND]
+  
+  - - BATTERY_INTERFACE_BLACK_A: [THERM_1_SIG, THERM_1_GND, THERM_2_SIG, THERM_2_GND]
     - C_INT_THERMISTOR_HARNESS: [1, 2, 3, 4]
-    - S_THERMISTORS: [THERM_1_SIG, THERM_1_GND, THERM_2_SIG, THERM_2_GND]
-
-  - - S_THERMISTORS: [THERM_1_SIG, THERM_1_GND, THERM_2_SIG, THERM_2_GND]
+    - S_THERMISTORS_1: [THERM_1_SIG, THERM_1_GND, THERM_2_SIG, THERM_2_GND]
+  
+  - - S_THERMISTORS_1: [THERM_1_SIG, THERM_1_GND, THERM_2_SIG, THERM_2_GND]
+    - C_INT_THERMISTOR_JUMPER: [1, 2, 3, 4]
+    - S_THERMISTORS_2: [THERM_1_SIG, THERM_1_GND, THERM_2_SIG, THERM_2_GND]
+  
+  - - S_THERMISTORS_2: [THERM_1_SIG, THERM_1_GND, THERM_2_SIG, THERM_2_GND]
     - C_INT_THERMISTOR_LEAD: [1, 2, 3, 4]
     - INT_PACIFICA_THERMISTORS: [THERM_1_SIG, THERM_1_GND, THERM_2_SIG, THERM_2_GND]
 
-  - - BATTERY_INTERFACE_GREY_C: [BMS_WAKE]
-    - C_INT_BMS_HARNESS: [7]
-    - INT_BMS_MINI_MASTER: [WAKE_OUT]
+  ### --- Internal Contactor Box Connections (Grey MX150 Key C) ---
+  - - BATTERY_INTERFACE_GREY_C: [POS_CONTACTOR_12V, POS_CONTACTOR_LS]
+    - C_INT_CONTACTOR_HARNESS: [1, 2]
+    - INT_POS_CONTACTOR_LEAD: [POS_CONTACTOR_12V, POS_CONTACTOR_LS]
+  
+  - - INT_POS_CONTACTOR_LEAD: [POS_CONTACTOR_12V, POS_CONTACTOR_LS]
+    - C_INT_POS_CONTACTOR_LEAD: [1, 2]
+    - INT_POS_CONTACTOR: [POS_CONTACTOR_12V, POS_CONTACTOR_LS]
 
-  - - FUSED_REAR_TRUNK: [BMS_PERM_12V]
+  - - BATTERY_INTERFACE_GREY_C: [NEG_CONTACTOR_12V, NEG_CONTACTOR_LS]
+    - C_INT_CONTACTOR_HARNESS: [3, 4]
+    - INT_NEG_CONTACTOR_LEAD: [NEG_CONTACTOR_12V, NEG_CONTACTOR_LS]
+  
+  - - INT_NEG_CONTACTOR_LEAD: [NEG_CONTACTOR_12V, NEG_CONTACTOR_LS]
+    - C_INT_NEG_CONTACTOR_LEAD: [1, 2]
+    - INT_NEG_CONTACTOR: [NEG_CONTACTOR_12V, NEG_CONTACTOR_LS]
+
+  - - BATTERY_INTERFACE_GREY_C: [PRECHARGE_LS, PRECHARGE_12V]
+    - C_INT_CONTACTOR_HARNESS: [5, 6]
+    - S_PRECHARGE_RELAY: [PRECHARGE_LS, PRECHARGE_12V]
+  
+  - - S_PRECHARGE_RELAY: [PRECHARGE_12V, PRECHARGE_LS]
+    - C_INT_PRECHARGE_RELAY_LEAD: [1, 2]
+    - INT_PRECHARGE_RELAY: [PRECHARGE_12V, PRECHARGE_LS]
+  -
+    - BATTERY_INTERFACE_GREY_C: [IVTS_PERM_12V, IVTS_CAN3_H, IVTS_GND, IVTS_CAN3_L]
+    - C_INT_IVTS_HARNESS: [1, 2, 3, 4]
+    - INT_IVTS_SHUNT: [12V, CAN3_H, GND, CAN3_L]
+  -
+    - BATTERY_INTERFACE_GREY_C: [HVIL_Out, HVIL_In]
+    - C_INT_HVIL_HARNESS: [1, 2]
+    - S_HVIL_1: [HVIL_JUMPER_1, HVIL_JUMPER_2]
+  -
+    - S_HVIL_1: [HVIL_JUMPER_1, HVIL_JUMPER_2]
+    - C_INT_HVIL_JUMPER_1: [1,2]
+    - INT_MSD_HVIL: [HVIL_A_IN, HVIL_B_OUT]
+  -
+    - INT_MSD_HVIL: [HVIL_A_OUT]
+    - C_INT_HVIL_JUMPER_2: [1]
+    - S_HVIL_2: [HVIL_JUMPER]
+  -
+    - INT_MSD_HVIL: [HVIL_B_IN]
+    - C_INT_HVIL_JUMPER_2: [2]
+    - S_HVIL_2: [HVIL_JUMPER]
+
+  ### --- External Power, Ground & Keybox Control ---
+  - - FUSED_REAR_TRUNK: [BATT_PACK_12V]
     - C_EXT_CONT_12V_CONTROL: [1]
     - BATTERY_INTERFACE_BLACK_A: [BMS_PERM_12V]
-
-  - - GROUND_REAR_BUS: [BMS_GND]
+  
+  - - FUSED_REAR_TRUNK: [BATT_PACK_12V]
+    - C_EXT_CONT_12V_CONTROL: [1]
+    - BATTERY_INTERFACE_GREY_C: [IVTS_PERM_12V]
+  
+  - - GROUND_REAR_BUS: [BATT_PACK_GND]
     - C_EXT_CONT_12V_CONTROL: [2]
     - BATTERY_INTERFACE_BLACK_A: [BMS_GND]
-
-  - - REAR_KEYBOX_PDM: [POS_CONTACTOR_12V, NEG_CONTACTOR_12V, PRECHARGE_12V]
+  
+  - - GROUND_REAR_BUS: [BATT_PACK_GND]
+    - C_EXT_CONT_12V_CONTROL: [2]
+    - BATTERY_INTERFACE_GREY_C: [IVTS_GND]
+  -
+    - REAR_KEYBOX_PDM: [POS_CONTACTOR_12V, NEG_CONTACTOR_12V, PRECHARGE_12V]
     - C_EXT_CONT_12V_CONTROL: [3, 4, 5]
     - BATTERY_INTERFACE_GREY_C: [POS_CONTACTOR_12V, NEG_CONTACTOR_12V, PRECHARGE_12V]
 
-  - - EXT_VCU275_CONTROL: [POS_CONTACTOR_LS, NEG_CONTACTOR_LS, PRECHARGE_LS]
+  ### --- External VCU275 Control & Sensors ---
+  -
+    - EXT_VCU275_CONTROL: [POS_CONTACTOR_LS, NEG_CONTACTOR_LS, PRECHARGE_LS]
     - C_EXT_VCU_HARNESS: [1, 2, 3]
     - BATTERY_INTERFACE_GREY_C: [POS_CONTACTOR_LS, NEG_CONTACTOR_LS, PRECHARGE_LS]
-
-  - - EXT_VCU275_CONTROL: [THERM_1_SIG, THERM_1_GND, THERM_2_SIG, THERM_2_GND]
-    - C_EXT_VCU_HARNESS: [8, 9, 10, 11]
-    - BATTERY_INTERFACE_GREY_C: [THERM_1_SIG, THERM_1_GND, THERM_2_SIG, THERM_2_GND]
-
-  - - EXT_VCU275_CONTROL: [BMS_WAKE]
-    - C_EXT_VCU_HARNESS: [12]
-    - BATTERY_INTERFACE_GREY_C: [BMS_WAKE]
-
-  - - EXT_VCU275_CONTROL: [LEM_5V_A30, LEM_HIGH_A11, LEM_GND_A23, LEM_LOW_A14]
+  -
+    - EXT_VCU275_CONTROL: [THERM_1_SIG, THERM_1_GND, THERM_2_SIG, THERM_2_GND]
     - C_EXT_VCU_HARNESS: [4, 5, 6, 7]
-    - BATTERY_INTERFACE_BLACK_A: [LEM_5V, LEM_H, LEM_GND, LEM_L]
+    - BATTERY_INTERFACE_BLACK_A: [THERM_1_SIG, THERM_1_GND, THERM_2_SIG, THERM_2_GND]
+  -
+    - EXT_VCU275_CONTROL: [BMS_WAKE]
+    - C_EXT_VCU_HARNESS: [8]
+    - BATTERY_INTERFACE_BLACK_A: [BMS_WAKE]
 
-  - - EXT_J1772_CHARGE_PORT: [PP_PROXIMITY, CP_PILOT]
+  ### --- External J1772, HVIL & CAN3 Trunks ---
+  -
+    - EXT_J1772_CHARGE_PORT: [PP_PROXIMITY, CP_PILOT]
     - C_EXT_J1772_CHARGE_PORT: [1, 2]
     - BATTERY_INTERFACE_BLACK_A: [J1772_PROX, J1772_PILOT]
-
-  - - EXT_HVIL_SAFETY_LOOP: [HVIL_IN, HVIL_OUT]
+  -
+    - EXT_HVIL_SAFETY_LOOP: [HVIL_IN, HVIL_OUT]
     - C_EXT_HVIL_LOOP: [1, 2]
-    - BATTERY_INTERFACE_BLACK_A: [HVIL_Out, HVIL_In]
-
-  - - EXT_CAN3_TELEMETRY: [CAN3_H, CAN3_L]  
+    - BATTERY_INTERFACE_GREY_C: [HVIL_Out, HVIL_In]
+  -
+    - EXT_CAN3_TELEMETRY: [CAN3_H, CAN3_L]
     - C_EXT_CAN3: [1, 2]
     - BATTERY_INTERFACE_BLACK_A: [CAN3_H, CAN3_L]
+  -
+    - EXT_CAN3_TELEMETRY: [CAN3_H, CAN3_L]
+    - C_EXT_CAN3: [3, 4]
+    - BATTERY_INTERFACE_GREY_C: [IVTS_CAN3_H, IVTS_CAN3_L]
