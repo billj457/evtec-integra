@@ -59,12 +59,9 @@ cables:
   HVIL_Main_2: {gauge: 18 AWG, colors: [OG]}
   HVIL_Main_3: {gauge: 18 AWG, colors: [OG]}
   HVIL_Main_4: {gauge: 18 AWG, colors: [OG]}
-  HVIL_Main_5: {gauge: 18 AWG, colors: [OG]}
-  HVIL_Main_6: {gauge: 18 AWG, colors: [OG]}
   HVIL_Charge_1: {gauge: 18 AWG, colors: [OG]}
   HVIL_Charge_2: {gauge: 18 AWG, colors: [OG]}
   HVIL_Charge_3: {gauge: 18 AWG, colors: [OG]}
-  HVIL_Charge_4: {gauge: 18 AWG, colors: [OG]}
 
 connections:
   # HVIL Main Loop
@@ -76,6 +73,9 @@ connections:
     - SDU_Logic: [HVIL_IN]
   - - SDU_Logic: [HVIL_OUT]
     - HVIL_Main_3: [1]
+    - Battery_Pack_MSD: [HVIL_IN]
+  - - Battery_Pack_MSD: [HVIL_OUT]
+    - HVIL_Main_4: [1]
     - VCU275_B: [HVIL_MAIN_IN]
 
   # HVIL Charge Loop
@@ -87,7 +87,4 @@ connections:
     - J1772_Port_LV: [HVIL_IN]
   - - J1772_Port_LV: [HVIL_OUT]
     - HVIL_Charge_3: [1]
-    - Battery_Pack_MSD: [HVIL_IN]
-  - - Battery_Pack_MSD: [HVIL_OUT]
-    - HVIL_Charge_4: [1]
     - VCU275_B: [HVIL_CHARGE_IN]
