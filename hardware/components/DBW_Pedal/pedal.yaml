@@ -17,13 +17,13 @@ cables:
   W_APPS1:
     wirecount: 3
     gauge: "20 AWG"
-    colors: [PK-WH, GN, BK-GN]
+    colors: [PKWH, GN, BKGN]
     notes: "APPS 1 Primary Sensor Circuit (Pink/White, Green, Black/Green)"
 
   W_APPS2:
     wirecount: 3
     gauge: "20 AWG"
-    colors: [WH-GY, BU-OG, WH-BN]
+    colors: [WHGY, BUOG, WHBN]
     notes: "APPS 2 Secondary Sensor Circuit (White/Gray, Blue/Orange, White/Brown)"
 
 connections:

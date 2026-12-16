@@ -45,10 +45,6 @@ Documenting a 1996 JDM Honda Integra DB6 Sedan EV Restomod
 
 ![DBW pedal](hardware/components/DBW_Pedal/pedal.png)
 
-### Front keybox
-
-![Front keybox](hardware/components/Front_Keybox/keybox.png)
-
 ### IVS sensor
 
 ![IVS sensor](hardware/components/IVS_Sensor/ivs_sensor.png)
@@ -56,10 +52,6 @@ Documenting a 1996 JDM Honda Integra DB6 Sedan EV Restomod
 ### Pacifica battery
 
 ![Pacifica battery](hardware/components/Pacifica_Battery/battery.png)
-
-### Rear keybox
-
-![Rear keybox](hardware/components/Rear_Keybox/keybox.png)
 
 ### Tesla Superbottle v2 (ESP32)
 

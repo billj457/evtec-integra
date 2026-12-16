@@ -9,9 +9,9 @@ connectors:
     notes: "AEM 8-Button CAN Keypad on CAN3 Bus"
 
   POWER_SOURCE:
-    type: "Dummy (Under-Dash Keybox / Block #2)"
+    type: "Dummy (Main-Relay Fuse Block F5 / Under-Dash Ground Bus)"
     pincount: 2
-    pinlabels: [12V_Ch9_Fused, Ground_Busbar]
+    pinlabels: [F5_AEM_KEYPAD_5A, GROUND_CABIN_BUS]
 
   CAN3_BUS:
     type: "Dummy (Management Bus)"
@@ -23,7 +23,7 @@ cables:
     wirecount: 2
     gauge: "20 AWG"
     colors: [RD, BK]
-    notes: "Switched 12V Power and Dedicated Isolated Ground"
+    notes: "Main-Relay Switched 12V Power and Ground"
 
   W_CAN3:
     wirecount: 2

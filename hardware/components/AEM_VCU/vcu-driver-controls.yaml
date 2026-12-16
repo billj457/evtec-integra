@@ -97,6 +97,18 @@ connectors:
     pins: [1, 2, 3]
     pinlabels: [CAN1_L, CAN1_H, GND]
 
+  # --- 12V SOURCES (defined in hardware/subsystems/master_12v.yaml) ---
+  MAIN_RELAY_FUSES:
+    type: Main-Relay Switched 12V Fuse Block (master_12v FUSED_MAIN_RELAY)
+    pincount: 3
+    pins: [F1, F4, F5]
+    pinlabels: [VCU275_SWITCHED_10A, CD5_DASH_5A, AEM_KEYPAD_5A]
+
+  GROUND_CABIN_BUS:
+    type: Under-Dash Ground Bus (master_12v GROUND_CABIN_BUS)
+    pincount: 2
+    pinlabels: [CD5_GND, AEM_KEYPAD_GND]
+
 # ==============================================================================
 # CABLE & WIRE DEFINITIONS
 # ==============================================================================
@@ -139,15 +151,33 @@ cables:
 
   C_CAN3_TRUNK:
     category: Shielded Twisted Trunk
-    wirecount: 4
+    wirecount: 2
     gauge: 22 AWG
-    colors: [RD, BK, WH, BU]
+    colors: [WH, BU]
 
   C_CAN3_KEYPAD:
     category: Twisted Drop
-    wirecount: 4
+    wirecount: 2
     gauge: 22 AWG
-    colors: [RD, BK, WH, BU]
+    colors: [WH, BU]
+
+  C_VCU_SWITCHED_PWR:
+    category: Main-Relay Switched Power
+    wirecount: 2
+    gauge: 18 AWG
+    colors: [RD, RD]
+
+  C_CD5_POWER:
+    category: Main-Relay Switched Power
+    wirecount: 2
+    gauge: 20 AWG
+    colors: [RD, BK]
+
+  C_KEYPAD_POWER:
+    category: Main-Relay Switched Power
+    wirecount: 2
+    gauge: 20 AWG
+    colors: [RD, BK]
 
 # ==============================================================================
 # CONNECTIONS & SIGNAL ROUTING
@@ -159,8 +189,13 @@ connections:
   # --- Brake Pressure Transducer ---
   - [VCU275_A: [BRAKE_GND, BRAKE_PRESS, BRAKE_5V], C_BRAKE_PRESS: [1, 2, 3], CONN_BRAKE_PRESS: [A, B, C]]
 
-  # --- OEM Honda Brake Pedal Switch ---
-  - [VCU275_A: [MAIN_RELAY_PWR_1, BRAKE_SW_1], C_BRAKE_SW: [1, 2], CONN_BRAKE_SW: [1, 2]]
+  # --- Main-Relay Switched Power to VCU275 (F1) ---
+  - [MAIN_RELAY_FUSES: [VCU275_SWITCHED_10A], C_VCU_SWITCHED_PWR: [1], VCU275_A: [MAIN_RELAY_PWR_1]]
+  - [MAIN_RELAY_FUSES: [VCU275_SWITCHED_10A], C_VCU_SWITCHED_PWR: [2], VCU275_A: [MAIN_RELAY_PWR_2]]
+
+  # --- OEM Honda Brake Pedal Switch (12V from F1, signal to VCU) ---
+  - [MAIN_RELAY_FUSES: [VCU275_SWITCHED_10A], C_BRAKE_SW: [1], CONN_BRAKE_SW: [1]]
+  - [CONN_BRAKE_SW: [2], C_BRAKE_SW: [2], VCU275_A: [BRAKE_SW_1]]
 
   # --- OEM HVAC / Climate Control Integration ---
   - [VCU275_B: [HEATER_SW_IN, AC_REQ_IN, BLOWER_FAN_SYNC], C_CLIMATE_INPUTS: [1, 2, 3], CONN_CLIMATE_SW: [1, 2, 3]]
@@ -171,6 +206,12 @@ connections:
   # --- AEMCal PC Tuning Port (CAN1) ---
   - [VCU275_A: [CAN1_L, CAN1_H, CHASSIS_GND], C_CAN1_TUNING: [1, 2, 3], CONN_OBD2_TUNING: [1, 2, 3]]
 
+  # --- CD-5 Dash Power (F4) & Keypad Power (F5) ---
+  - [MAIN_RELAY_FUSES: [CD5_DASH_5A], C_CD5_POWER: [1], CONN_CD5_DASH: [1]]
+  - [GROUND_CABIN_BUS: [CD5_GND], C_CD5_POWER: [2], CONN_CD5_DASH: [2]]
+  - [MAIN_RELAY_FUSES: [AEM_KEYPAD_5A], C_KEYPAD_POWER: [1], CONN_CAN_KEYPAD: [1]]
+  - [GROUND_CABIN_BUS: [AEM_KEYPAD_GND], C_KEYPAD_POWER: [2], CONN_CAN_KEYPAD: [2]]
+
   # --- CAN3 Dashboard & Keypad Network ---
-  - [VCU275_A: [MAIN_RELAY_PWR_2, CHASSIS_GND, CAN3_H, CAN3_L], C_CAN3_TRUNK: [1, 2, 3, 4], CONN_CD5_DASH: [1, 2, 5, 6]]
-  - [CONN_CD5_DASH: [1, 2, 5, 6], C_CAN3_KEYPAD: [1, 2, 3, 4], CONN_CAN_KEYPAD: [1, 2, 3, 4]]
+  - [VCU275_A: [CAN3_H, CAN3_L], C_CAN3_TRUNK: [1, 2], CONN_CD5_DASH: [5, 6]]
+  - [CONN_CD5_DASH: [5, 6], C_CAN3_KEYPAD: [1, 2], CONN_CAN_KEYPAD: [3, 4]]

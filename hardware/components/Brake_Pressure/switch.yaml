@@ -17,7 +17,7 @@ cables:
   W_BrakeSensor:
     wirecount: 3
     gauge: "20 AWG"
-    colors: [PK-WH, TN-WH, BK-GN]
+    colors: [PKWH, BGWH, BKGN]
     notes: "3-Conductor Sensor Cable (Pink/White, Tan/White, Black/Green)"
 
 connections:

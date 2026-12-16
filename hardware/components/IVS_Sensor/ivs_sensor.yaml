@@ -9,9 +9,9 @@ connectors:
     notes: "High-Voltage Pack Current/Voltage Shunt"
 
   POWER_SOURCE:
-    type: "Dummy (Rear Keybox / Block #3)"
+    type: "Dummy (Rear Trunk Fused Block CH3 3A, shared with BMS)"
     pincount: 2
-    pinlabels: [12V_Ch5_Fused, Ground_Busbar]
+    pinlabels: [12V_CH3_BMS_IVTS_3A, GROUND_REAR_BUS]
 
   CAN3_BUS:
     type: "Dummy (Management Bus)"
@@ -23,7 +23,7 @@ cables:
     wirecount: 2
     gauge: "20 AWG"
     colors: [RD, BK]
-    notes: "Switched 12V Power and Dedicated Isolated Ground"
+    notes: "Constant 12V Power and Dedicated Isolated Ground"
 
   W_CAN3:
     wirecount: 2

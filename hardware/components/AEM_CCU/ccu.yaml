@@ -8,8 +8,8 @@ connectors:
     pinlabels: [WAKE_PWR, OBC_WAKE, DCDC_WAKE, CAN3_H, CAN3_L, HVIL_IN, HVIL_OUT, GND]
     notes: "Low Voltage Control Connector (Pins 1H, 3C, 3D, 4A, 4B, 4C, 4D, 4G)"
 
-  KEYBOX_POWER:
-    type: "Dummy (Blink Marine Keybox Power Outputs)"
+  SW_12V_POWER:
+    type: "Switched 12V"
     pincount: 4
     pinlabels: [CCU_WAKE, OBC_WAKE, DCDC_WAKE, GND_Busbar]
 
@@ -27,7 +27,7 @@ cables:
   W_Wakes:
     wirecount: 3
     gauge: "20 AWG"
-    colors: [RD-PK, PK-WH, BU-OG]
+    colors: [RDPK, PKWH, BUOG]
     notes: "Wake_Power (Red/Pink), OBC_Wake (Pink/White), DCDC_Wake (Blue/Orange)"
 
   W_Ground:
@@ -45,16 +45,16 @@ cables:
   W_HVIL:
     wirecount: 2
     gauge: "20 AWG"
-    colors: [GN-YE, GN-YE]
+    colors: [GNYE, GNYE]
     notes: "HVIL Safety Loop Signal Pair"
 
 connections:
   -
-    - KEYBOX_POWER: [1, 2, 3]
+    - SW_12V_POWER: [1, 2, 3]
     - W_Wakes: [1, 2, 3]
     - AEM_CCU_LV: [1, 2, 3]
   -
-    - KEYBOX_POWER: 4
+    - SW_12V_POWER: 4
     - W_Ground: 1
     - AEM_CCU_LV: 8
   -

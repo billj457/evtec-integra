@@ -14,10 +14,10 @@ connectors:
   VCU275_B:
     type: AEM VCU275 B (95-Pin)
     pincount: 95
-    pins: [7, 39]
+    pins: [39, 7]
     pinlabels:
-      - HVIL_CHARGE_IN       # B7 (Interlock Loop Return - Charging)
       - HVIL_MAIN_IN         # B39 (Interlock Loop Return - Main)
+      - HVIL_CHARGE_IN       # B7 (Interlock Loop Return - Charging)
 
   SDU_Logic:
     type: AEM 30-8403 (20-Pin)
@@ -47,6 +47,12 @@ connectors:
     pins: [5, 6]
     pinlabels: [HVIL_IN, HVIL_OUT]
 
+  Battery_Pack_MSD:
+    type: 450A 600VDC Main Service Disconnect
+    pincount: 2
+    pins: [1, 2]
+    pinlabels: [HVIL_IN, HVIL_OUT]
+
 
 cables:
   HVIL_Main_1: {gauge: 18 AWG, colors: [OG]}
@@ -58,6 +64,7 @@ cables:
   HVIL_Charge_1: {gauge: 18 AWG, colors: [OG]}
   HVIL_Charge_2: {gauge: 18 AWG, colors: [OG]}
   HVIL_Charge_3: {gauge: 18 AWG, colors: [OG]}
+  HVIL_Charge_4: {gauge: 18 AWG, colors: [OG]}
 
 connections:
   # HVIL Main Loop
@@ -80,4 +87,7 @@ connections:
     - J1772_Port_LV: [HVIL_IN]
   - - J1772_Port_LV: [HVIL_OUT]
     - HVIL_Charge_3: [1]
+    - Battery_Pack_MSD: [HVIL_IN]
+  - - Battery_Pack_MSD: [HVIL_OUT]
+    - HVIL_Charge_4: [1]
     - VCU275_B: [HVIL_CHARGE_IN]

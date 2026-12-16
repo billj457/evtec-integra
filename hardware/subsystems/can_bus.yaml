@@ -29,22 +29,6 @@ connectors:
       - CAN_L                 # Pin 3
       - CAN_H                 # Pin 4
 
-  FRONT_KEYBOX:
-    type: Blink Marine Keybox (10A Channel)
-    pincount: 12
-    pins: [4, 5]
-    pinlabels:
-      - CAN2_L                # Pin 4: CAN2_L
-      - CAN2_H                # Pin 5: CAN2_H
-
-  REAR_KEYBOX:
-    type: Blink Marine Keybox (10A Channel)
-    pincount: 12
-    pins: [4, 5]
-    pinlabels:
-      - CAN2_L                # Pin 4: CAN2_L
-      - CAN2_H                # Pin 5: CAN2_H
-
   Keypad:
     type: CAN 8-Button
     pincount: 4
@@ -113,7 +97,6 @@ cables:
   CAN_Drive_3:  {gauge: 22 AWG, colors: [OG, BU]} # VCU CAN 2
   CAN_Drive_4:  {gauge: 22 AWG, colors: [OG, BU]} # VCU CAN 2
   CAN_Drive_5:  {gauge: 22 AWG, colors: [OG, BU]} # VCU CAN 2
-  CAN_Drive_6:  {gauge: 22 AWG, colors: [OG, BU]} # VCU CAN 2
   CAN_Charge_1: {gauge: 22 AWG, colors: [WH, BK]} # VCU CAN 3
   CAN_Charge_2: {gauge: 22 AWG, colors: [WH, BK]} # VCU CAN 3
   CAN_Charge_3: {gauge: 22 AWG, colors: [WH, BK]} # VCU CAN 3
@@ -135,13 +118,10 @@ connections:
     - CAN_Drive_2: [1, 2]
     - PDU: [CAN_H, CAN_L]
     - CAN_Drive_3: [1, 2]
-    - FRONT_KEYBOX: [CAN2_H, CAN2_L]
-    - REAR_KEYBOX: [CAN2_H, CAN2_L]
-    - CAN_Drive_4: [1, 2]
     - Wheel_Speed_CAN: [CAN_H, CAN_L]
-    - CAN_Drive_5: [1, 2] 
+    - CAN_Drive_4: [1, 2]
     - SDU_Logic: [CAN2_H, CAN2_L]
-    - CAN_Drive_6: [1, 2] 
+    - CAN_Drive_5: [1, 2]
     - Dash: [CAN2_H, CAN2_L]
 
   # CAN 3: Charging & BMS

@@ -25,12 +25,12 @@ connectors:
     pincount: 12
     pins: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
     pinlabels:
-      - POS_CONTACTOR_12V # Pin 1: Switched +12V Coil Supply (Rear Keybox PDM Ch 1) (Original)
+      - COIL_12V_COMMON   # Pin 1: Switched +12V, common to all coils (Trunk Switched fuse F1); split inside box
       - POS_CONTACTOR_LS  # Pin 2: Positive Contactor Low-Side Trigger (Original)
-      - NEG_CONTACTOR_12V # Pin 3: Switched +12V Coil Supply (Rear Keybox PDM Ch 2) (Original)
+      - SPARE_3           # Pin 3: Open (was Negative Contactor +12V)
       - NEG_CONTACTOR_LS  # Pin 4: Negative Contactor Low-Side Trigger (Original)
       - PRECHARGE_LS      # Pin 5: Precharge Relay Low-Side Trigger (Original)
-      - PRECHARGE_12V     # Pin 6: Switched +12V Coil Supply (Rear Keybox PDM Ch 3) (Original)
+      - SPARE_6           # Pin 6: Open (was Precharge Relay +12V)
       - IVTS_PERM_12V     # Pin 7: IVT-S Shunt Constant +12V Feed
       - IVTS_CAN3_H       # Pin 8: IVT-S Shunt CAN3 High
       - IVTS_GND          # Pin 9: IVT-S Shunt Logic Ground
@@ -50,6 +50,14 @@ connectors:
     pinlabels:
       - PRECHARGE_12V
       - PRECHARGE_LS
+
+  S_COIL_12V:
+    style: simple
+    type: Splice
+    show_name: false
+    pincount: 1
+    pins: [1]
+    pinlabels: [COIL_12V]
 
   S_THERMISTORS_1:
     type: Splice
@@ -156,7 +164,7 @@ connectors:
   ### EXTERNAL VEHICLE DESTINATIONS
   ### ----------------------------------------------------------------------------
   FUSED_REAR_TRUNK:
-    type: Rear Trunk Constant 12V Fused Block
+    type: Rear Trunk Constant 12V Fused Block (CH3 3A, BMS + IVT-S)
     pincount: 1
     pins: [1]
     pinlabels: [BATT_PACK_12V]
@@ -167,11 +175,11 @@ connectors:
     pins: [1]
     pinlabels: [BATT_PACK_GND]
 
-  REAR_KEYBOX_PDM:
-    type: Rear Keybox PDM Contactor Control
-    pincount: 3
-    pins: [1, 2, 3]
-    pinlabels: [POS_CONTACTOR_12V, NEG_CONTACTOR_12V, PRECHARGE_12V]
+  TRUNK_SWITCHED_FUSES:
+    type: Trunk Switched Fuse Block (master_12v FUSED_TRUNK_SWITCHED)
+    pincount: 1
+    pins: [F1]
+    pinlabels: [CONTACTOR_COILS_12V]
 
   EXT_CAN3_TELEMETRY:
     type: Vehicle CAN3 Network Bus (VCU / CD-5 Dash)
@@ -271,15 +279,24 @@ cables:
 
   C_INT_CONTACTOR_HARNESS:
     category: Internal Contactor Control
-    wirecount: 6
+    wirecount: 4
     gauge: 20 AWG
-    colors: [RD, BK, GNWH, BU, WHBU, RD]
+    colors: [RD, BK, BU, WHBU]
+    notes: "RD = common coil +12V to splice; BK / BU / WHBU = pos / neg / precharge low-side."
+
+  C_INT_COIL_12V_JUMPER:
+    category: Internal Coil +12V Split
+    wirecount: 3
+    gauge: 20 AWG
+    colors: [RD, GNWH, RD]
+    notes: "Splice to positive contactor, negative contactor and precharge relay +12V."
+
 
   C_EXT_CONT_12V_CONTROL:
-    category: External Power & Keybox Control
-    wirecount: 5
+    category: External Power & Contactor Coil Supply
+    wirecount: 3
     gauge: 18 AWG
-    colors: [RD, BK, RD, BK, BU]
+    colors: [RD, BK, RD]
 
   C_EXT_VCU_HARNESS:
     category: External VCU275 Interface
@@ -331,25 +348,41 @@ connections:
     - INT_PACIFICA_THERMISTORS: [THERM_1_SIG, THERM_1_GND, THERM_2_SIG, THERM_2_GND]
 
   ### --- Internal Contactor Box Connections (Grey MX150 Key C) ---
-  - - BATTERY_INTERFACE_GREY_C: [POS_CONTACTOR_12V, POS_CONTACTOR_LS]
-    - C_INT_CONTACTOR_HARNESS: [1, 2]
-    - INT_POS_CONTACTOR_LEAD: [POS_CONTACTOR_12V, POS_CONTACTOR_LS]
-  
+  - - BATTERY_INTERFACE_GREY_C: [COIL_12V_COMMON]
+    - C_INT_CONTACTOR_HARNESS: [1]
+    - S_COIL_12V: [COIL_12V]
+
+  - - S_COIL_12V: [COIL_12V]
+    - C_INT_COIL_12V_JUMPER: [1]
+    - INT_POS_CONTACTOR_LEAD: [POS_CONTACTOR_12V]
+
+  - - S_COIL_12V: [COIL_12V]
+    - C_INT_COIL_12V_JUMPER: [2]
+    - INT_NEG_CONTACTOR_LEAD: [NEG_CONTACTOR_12V]
+
+  - - S_COIL_12V: [COIL_12V]
+    - C_INT_COIL_12V_JUMPER: [3]
+    - S_PRECHARGE_RELAY: [PRECHARGE_12V]
+
+  - - BATTERY_INTERFACE_GREY_C: [POS_CONTACTOR_LS]
+    - C_INT_CONTACTOR_HARNESS: [2]
+    - INT_POS_CONTACTOR_LEAD: [POS_CONTACTOR_LS]
+
+  - - BATTERY_INTERFACE_GREY_C: [NEG_CONTACTOR_LS]
+    - C_INT_CONTACTOR_HARNESS: [3]
+    - INT_NEG_CONTACTOR_LEAD: [NEG_CONTACTOR_LS]
+
+  - - BATTERY_INTERFACE_GREY_C: [PRECHARGE_LS]
+    - C_INT_CONTACTOR_HARNESS: [4]
+    - S_PRECHARGE_RELAY: [PRECHARGE_LS]
+
   - - INT_POS_CONTACTOR_LEAD: [POS_CONTACTOR_12V, POS_CONTACTOR_LS]
     - C_INT_POS_CONTACTOR_LEAD: [1, 2]
     - INT_POS_CONTACTOR: [POS_CONTACTOR_12V, POS_CONTACTOR_LS]
 
-  - - BATTERY_INTERFACE_GREY_C: [NEG_CONTACTOR_12V, NEG_CONTACTOR_LS]
-    - C_INT_CONTACTOR_HARNESS: [3, 4]
-    - INT_NEG_CONTACTOR_LEAD: [NEG_CONTACTOR_12V, NEG_CONTACTOR_LS]
-  
   - - INT_NEG_CONTACTOR_LEAD: [NEG_CONTACTOR_12V, NEG_CONTACTOR_LS]
     - C_INT_NEG_CONTACTOR_LEAD: [1, 2]
     - INT_NEG_CONTACTOR: [NEG_CONTACTOR_12V, NEG_CONTACTOR_LS]
-
-  - - BATTERY_INTERFACE_GREY_C: [PRECHARGE_LS, PRECHARGE_12V]
-    - C_INT_CONTACTOR_HARNESS: [5, 6]
-    - S_PRECHARGE_RELAY: [PRECHARGE_LS, PRECHARGE_12V]
   
   - - S_PRECHARGE_RELAY: [PRECHARGE_12V, PRECHARGE_LS]
     - C_INT_PRECHARGE_RELAY_LEAD: [1, 2]
@@ -375,7 +408,7 @@ connections:
     - C_INT_HVIL_JUMPER_2: [2]
     - S_HVIL_2: [HVIL_JUMPER]
 
-  ### --- External Power, Ground & Keybox Control ---
+  ### --- External Power, Ground & Contactor Coil Supply ---
   - - FUSED_REAR_TRUNK: [BATT_PACK_12V]
     - C_EXT_CONT_12V_CONTROL: [1]
     - BATTERY_INTERFACE_BLACK_A: [BMS_PERM_12V]
@@ -392,9 +425,9 @@ connections:
     - C_EXT_CONT_12V_CONTROL: [2]
     - BATTERY_INTERFACE_GREY_C: [IVTS_GND]
   -
-    - REAR_KEYBOX_PDM: [POS_CONTACTOR_12V, NEG_CONTACTOR_12V, PRECHARGE_12V]
-    - C_EXT_CONT_12V_CONTROL: [3, 4, 5]
-    - BATTERY_INTERFACE_GREY_C: [POS_CONTACTOR_12V, NEG_CONTACTOR_12V, PRECHARGE_12V]
+    - TRUNK_SWITCHED_FUSES: [CONTACTOR_COILS_12V]
+    - C_EXT_CONT_12V_CONTROL: [3]
+    - BATTERY_INTERFACE_GREY_C: [COIL_12V_COMMON]
 
   ### --- External VCU275 Control & Sensors ---
   -
